@@ -1,0 +1,41 @@
+From 700b5bc10728d525936f5abe7d3c09b432e42a30 Mon Sep 17 00:00:00 2001
+From: kurokayuzu13 <kurokayuzu13@users.noreply.github.com>
+Date: Thu, 10 Dec 2026 17:30:35 +0700
+Subject: [PATCH 07/12] susfs: integrate SUSFS into kernel/ksu.c
+
+File: kernel/ksu.c
+
+SUSFS 1.4.2 kernel-side commands and hooks for wayne (4.19.217).
+---
+ kernel/ksu.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/kernel/ksu.c b/kernel/ksu.c
+index 11864141..7d9db0a6 100644
+--- a/kernel/ksu.c
++++ b/kernel/ksu.c
+@@ -11,6 +11,10 @@
+ #include "ksu.h"
+ #include "throne_tracker.h"
+ 
++#ifdef CONFIG_KSU_SUSFS
++#include <linux/susfs.h>
++#endif
++
+ static struct workqueue_struct *ksu_workqueue;
+ 
+ bool ksu_queue_work(struct work_struct *work)
+@@ -49,6 +53,10 @@ int __init kernelsu_init(void)
+ 	pr_alert("*************************************************************");
+ #endif
+ 
++#ifdef CONFIG_KSU_SUSFS
++	susfs_init();
++#endif
++
+ 	ksu_core_init();
+ 
+ 	ksu_workqueue = alloc_ordered_workqueue("kernelsu_work_queue", 0);
+-- 
+2.34.1
+
