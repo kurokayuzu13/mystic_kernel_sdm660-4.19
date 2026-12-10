@@ -1,0 +1,44 @@
+From d9e6d4d5b4a63b2f8f035fa9e706ec21e4b6f15c Mon Sep 17 00:00:00 2001
+From: kurokayuzu13 <kurokayuzu13@users.noreply.github.com>
+Date: Thu, 10 Dec 2026 17:30:35 +0700
+Subject: [PATCH 10/12] susfs: integrate SUSFS into kernel/selinux/selinux.c
+
+File: kernel/selinux/selinux.c
+
+SUSFS 1.4.2 kernel-side commands and hooks for wayne (4.19.217).
+---
+ kernel/selinux/selinux.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/kernel/selinux/selinux.c b/kernel/selinux/selinux.c
+index 4ba20b04..ab45da33 100644
+--- a/kernel/selinux/selinux.c
++++ b/kernel/selinux/selinux.c
+@@ -131,6 +131,24 @@ bool is_zygote(void *sec)
+ 	return result;
+ }
+ 
++#ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
++u32 ksu_get_zygote_sid(void)
++{
++	u32 zygote_sid = 0;
++	int err = security_secctx_to_secid("u:r:zygote:s0", strlen("u:r:zygote:s0"),
++					&zygote_sid);
++	if (err) {
++		pr_info("get zygote sid err %d\n", err);
++	}
++	return zygote_sid;
++}
++
++u32 ksu_get_current_sid(void) {
++	return current_sid();
++}
++#endif
++
++
+ #define DEVPTS_DOMAIN "u:object_r:ksu_file:s0"
+ 
+ u32 ksu_get_devpts_sid()
+-- 
+2.34.1
+
