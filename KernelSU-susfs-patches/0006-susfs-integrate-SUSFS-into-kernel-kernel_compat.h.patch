@@ -1,0 +1,27 @@
+From 7e6f14082f192104fa2ec2351848c82f9d846f4a Mon Sep 17 00:00:00 2001
+From: kurokayuzu13 <kurokayuzu13@users.noreply.github.com>
+Date: Thu, 10 Dec 2026 17:30:35 +0700
+Subject: [PATCH 06/12] susfs: integrate SUSFS into kernel/kernel_compat.h
+
+File: kernel/kernel_compat.h
+
+SUSFS 1.4.2 kernel-side commands and hooks for wayne (4.19.217).
+---
+ kernel/kernel_compat.h | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/kernel/kernel_compat.h b/kernel/kernel_compat.h
+index c85e9e2c..cad307a0 100644
+--- a/kernel/kernel_compat.h
++++ b/kernel/kernel_compat.h
+@@ -32,6 +32,7 @@ extern struct key *init_session_keyring;
+ #endif
+ 
+ extern void ksu_android_ns_fs_check();
++extern int ksu_access_ok(const void *addr, unsigned long size);
+ extern struct file *ksu_filp_open_compat(const char *filename, int flags,
+ 					 umode_t mode);
+ extern ssize_t ksu_kernel_read_compat(struct file *p, void *buf, size_t count,
+-- 
+2.34.1
+
