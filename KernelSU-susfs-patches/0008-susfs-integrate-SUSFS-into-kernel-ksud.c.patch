@@ -1,0 +1,30 @@
+From 39700f7454a5d0a9413fd447404654953d3dbd37 Mon Sep 17 00:00:00 2001
+From: kurokayuzu13 <kurokayuzu13@users.noreply.github.com>
+Date: Thu, 10 Dec 2026 17:30:35 +0700
+Subject: [PATCH 08/12] susfs: integrate SUSFS into kernel/ksud.c
+
+File: kernel/ksud.c
+
+SUSFS 1.4.2 kernel-side commands and hooks for wayne (4.19.217).
+---
+ kernel/ksud.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/kernel/ksud.c b/kernel/ksud.c
+index d56b9fb4..14a86e16 100644
+--- a/kernel/ksud.c
++++ b/kernel/ksud.c
+@@ -64,6 +64,10 @@ bool ksu_execveat_hook __read_mostly = true;
+ bool ksu_input_hook __read_mostly = true;
+ #endif
+ 
++#ifdef CONFIG_KSU_SUSFS_SUS_SU
++bool ksu_devpts_hook = false;
++#endif
++
+ u32 ksu_devpts_sid;
+ 
+ #ifdef CONFIG_COMPAT
+-- 
+2.34.1
+
