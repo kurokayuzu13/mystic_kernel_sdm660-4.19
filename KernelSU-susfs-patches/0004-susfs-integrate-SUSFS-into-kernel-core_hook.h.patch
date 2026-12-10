@@ -1,0 +1,30 @@
+From c92b25d0b9ec091b1307ad48f5c093949ba6cbd5 Mon Sep 17 00:00:00 2001
+From: kurokayuzu13 <kurokayuzu13@users.noreply.github.com>
+Date: Thu, 10 Dec 2026 17:30:35 +0700
+Subject: [PATCH 04/12] susfs: integrate SUSFS into kernel/core_hook.h
+
+File: kernel/core_hook.h
+
+SUSFS 1.4.2 kernel-side commands and hooks for wayne (4.19.217).
+---
+ kernel/core_hook.h | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/kernel/core_hook.h b/kernel/core_hook.h
+index 616951e8..e80ce4a9 100644
+--- a/kernel/core_hook.h
++++ b/kernel/core_hook.h
+@@ -6,4 +6,10 @@
+ void __init ksu_core_init(void);
+ void ksu_core_exit(void);
+ 
++#ifdef CONFIG_KSU_SUSFS
++bool susfs_is_allow_su(void);
++void escape_to_root(void);
++void try_umount(const char *mnt, bool check_mnt, int flags);
++#endif
++
+ #endif
+-- 
+2.34.1
+
