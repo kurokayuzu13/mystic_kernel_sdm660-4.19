@@ -1,0 +1,45 @@
+From 7f73f0f9c1f31502c28f79ced1841eadc560eca5 Mon Sep 17 00:00:00 2001
+From: kurokayuzu13 <kurokayuzu13@users.noreply.github.com>
+Date: Thu, 10 Dec 2026 17:30:35 +0700
+Subject: [PATCH 12/12] susfs: integrate SUSFS into kernel/sucompat.c
+
+File: kernel/sucompat.c
+
+SUSFS 1.4.2 kernel-side commands and hooks for wayne (4.19.217).
+---
+ kernel/sucompat.c | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+diff --git a/kernel/sucompat.c b/kernel/sucompat.c
+index d9924118..5c83b3e0 100644
+--- a/kernel/sucompat.c
++++ b/kernel/sucompat.c
+@@ -338,3 +338,25 @@ void ksu_sucompat_exit()
+ 	pr_info("ksu_sucompat_exit: hooks disabled: execve/execveat_su, faccessat, stat, devpts\n");
+ #endif
+ }
++
++
++#ifdef CONFIG_KSU_SUSFS_SUS_SU
++extern bool ksu_devpts_hook;
++
++void ksu_susfs_disable_sus_su(void) {
++	enable_kprobe(&execve_kp);
++	enable_kprobe(&newfstatat_kp);
++	enable_kprobe(&faccessat_kp);
++	enable_kprobe(&pts_unix98_lookup_kp);
++	ksu_devpts_hook = false;
++}
++
++void ksu_susfs_enable_sus_su(void) {
++	disable_kprobe(&execve_kp);
++	disable_kprobe(&newfstatat_kp);
++	disable_kprobe(&faccessat_kp);
++	disable_kprobe(&pts_unix98_lookup_kp);
++	ksu_devpts_hook = true;
++}
++#endif
++
+-- 
+2.34.1
+
