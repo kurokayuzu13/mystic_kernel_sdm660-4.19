@@ -1,0 +1,31 @@
+From dc1e4907964fe07cccb5e4ed5a249a2e6f951435 Mon Sep 17 00:00:00 2001
+From: kurokayuzu13 <kurokayuzu13@users.noreply.github.com>
+Date: Thu, 10 Dec 2026 17:30:35 +0700
+Subject: [PATCH 09/12] susfs: integrate SUSFS into kernel/selinux/rules.c
+
+File: kernel/selinux/rules.c
+
+SUSFS 1.4.2 kernel-side commands and hooks for wayne (4.19.217).
+---
+ kernel/selinux/rules.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/kernel/selinux/rules.c b/kernel/selinux/rules.c
+index c85993c5..0b1dac17 100644
+--- a/kernel/selinux/rules.c
++++ b/kernel/selinux/rules.c
+@@ -134,6 +134,11 @@ void apply_kernelsu_rules()
+ 
+ 	// Allow all binder transactions
+ 	ksu_allow(db, ALL, KERNEL_SU_DOMAIN, "binder", ALL);
++#ifdef CONFIG_KSU_SUSFS
++	// Allow umount in zygote process without installing zygisk
++	ksu_allow(db, "zygote", "labeledfs", "filesystem", "unmount");
++#endif
++
+ 
+ 	// Allow system server kill su process
+ 	ksu_allow(db, "system_server", KERNEL_SU_DOMAIN, "process", "getpgid");
+-- 
+2.34.1
+
