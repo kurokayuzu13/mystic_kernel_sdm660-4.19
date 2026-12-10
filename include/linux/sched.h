@@ -1493,6 +1493,12 @@ struct task_struct {
 	 * New fields for task_struct should be added above here, so that
 	 * they are included in the randomized portion of task_struct.
 	 */
+#ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
+	/* SUSFS: kabi_reserved3 = zygote/mnt flags, kabi_reserved4 = last fake mnt id */
+	u64 android_kabi_reserved3;
+	u64 android_kabi_reserved4;
+#endif // #ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
+
 	randomized_struct_fields_end
 
 	/* CPU-specific state of this task: */
