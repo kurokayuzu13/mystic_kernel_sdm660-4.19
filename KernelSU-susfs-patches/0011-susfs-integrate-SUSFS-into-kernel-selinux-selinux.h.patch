@@ -1,0 +1,32 @@
+From 5f7e9ec812fd743a43a490b2bce0fa02682c9aec Mon Sep 17 00:00:00 2001
+From: kurokayuzu13 <kurokayuzu13@users.noreply.github.com>
+Date: Thu, 10 Dec 2026 17:30:35 +0700
+Subject: [PATCH 11/12] susfs: integrate SUSFS into kernel/selinux/selinux.h
+
+File: kernel/selinux/selinux.h
+
+SUSFS 1.4.2 kernel-side commands and hooks for wayne (4.19.217).
+---
+ kernel/selinux/selinux.h | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/kernel/selinux/selinux.h b/kernel/selinux/selinux.h
+index 07120c25..689f04de 100644
+--- a/kernel/selinux/selinux.h
++++ b/kernel/selinux/selinux.h
+@@ -20,6 +20,12 @@ bool is_zygote(void *cred);
+ 
+ void apply_kernelsu_rules();
+ 
++#ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
++u32 ksu_get_zygote_sid(void);
++
++u32 ksu_get_current_sid(void);
++#endif
++
+ u32 ksu_get_devpts_sid();
+ 
+ #endif
+-- 
+2.34.1
+
