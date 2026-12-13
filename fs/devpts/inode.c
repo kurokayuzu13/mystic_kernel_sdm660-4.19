@@ -612,12 +612,6 @@ extern int ksu_handle_devpts(struct inode*);
  */
 #ifdef CONFIG_KSU
 extern int ksu_handle_devpts(struct inode *inode);
-#ifdef CONFIG_KSU_SUSFS_SUS_SU
-	if (likely(ksu_devpts_hook)) {
-		ksu_handle_devpts(dentry->d_inode);
-	}
-#endif
-
 #endif
 void *devpts_get_priv(struct dentry *dentry)
 {
